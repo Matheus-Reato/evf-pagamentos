@@ -1,25 +1,32 @@
 {% extends "base.html" %}
 
-{% block titulo %}Novo aluno - Evf Pagamentos{% endblock %}
+{% block titulo %}{% if aluno %}Editar aluno{% else %}Cadastrar aluno{% endif %} · EVF{% endblock %}
 
 {% block conteudo %}
     <div class="pagina-estreita">
-        <div class="cabecalho-pagina">
-            <div>
-                <h2>Novo aluno</h2>
-                <p>Preencha os dados para cadastrar um aluno no clube.</p>
-            </div>
-        </div>
+        <a class="voltar" href="{% url 'lista_alunos' %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            Alunos
+        </a>
 
-        <div class="cartao formulario">
-            <form method="post">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <div class="acoes">
-                    <button type="submit" class="botao botao-roxo">Salvar</button>
-                    <a href="{% url 'lista_alunos' %}" class="botao botao-contorno">Cancelar</a>
+        <h1 class="titulo-pagina">{% if aluno %}{{ aluno.nome_completo }}{% else %}Cadastrar aluno{% endif %}</h1>
+
+        <form method="post" class="formulario" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for campo in form %}
+                <div class="campo{% if campo.field.widget.input_type == 'checkbox' %} campo-checkbox{% endif %}{% if campo.errors %} campo-erro{% endif %}">
+                    <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                    {{ campo }}
+                    {% if campo.help_text %}<small class="ajuda">{{ campo.help_text }}</small>{% endif %}
+                    {{ campo.errors }}
                 </div>
-            </form>
-        </div>
+            {% endfor %}
+
+            <div class="acoes-formulario">
+                <button type="submit" class="botao botao-principal">{% if aluno %}Salvar alterações{% else %}Cadastrar aluno{% endif %}</button>
+                <a href="{% url 'lista_alunos' %}" class="botao botao-secundario">Cancelar</a>
+            </div>
+        </form>
     </div>
 {% endblock %}

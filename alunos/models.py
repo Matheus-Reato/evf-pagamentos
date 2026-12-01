@@ -5,12 +5,12 @@ class Aluno(models.Model):
     telefone= models.CharField(max_length=20, blank=True)
     email= models.EmailField(blank=True)
     cpf= models.CharField(max_length=14, blank=True)
-    data_nascimento= models.DateField(blank=True)
+    data_nascimento= models.DateField(null=True, blank=True)
     data_entrada= models.DateField(default=date.today)
     ativo= models.BooleanField(default=True)
 
-class Meta:
-    ordering = ["nome_completo"]
+    class Meta:
+        ordering = ["nome_completo"]
 
-def __str__(self):
-    return self.nome
+    def __str__(self):
+        return self.nome
