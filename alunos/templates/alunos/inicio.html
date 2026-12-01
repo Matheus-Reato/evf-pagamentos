@@ -1,32 +1,39 @@
 {% extends "base.html" %}
-{% load static %}
 
-{% block titulo %}Início - Evf Pagamentos{% endblock %}
+{% block titulo %}Início · EVF{% endblock %}
 
 {% block conteudo %}
-    <section class="destaque">
-        <img src="{% static 'img/evf-logo.png' %}" alt="Escudo da EVF">
-        <div>
-            <h2>Olá, <span>{{ nome_clube }}</span>!</h2>
-            <p>Bem-vindo ao sistema do clube. Gerencie alunos, treinos e pagamentos em um só lugar.</p>
-        </div>
-    </section>
+    <div class="pagina-estreita">
+    <h1 class="titulo-pagina">Início</h1>
 
-    <div class="atalhos">
-        <a class="atalho" href="{% url 'lista_alunos' %}">
-            <div class="atalho-icone">🏐</div>
-            <h3>Alunos</h3>
-            <p>Veja a lista de alunos cadastrados.</p>
-        </a>
-        <a class="atalho" href="{% url 'cadastrar_aluno' %}">
-            <div class="atalho-icone">➕</div>
-            <h3>Novo aluno</h3>
-            <p>Cadastre um novo aluno no clube.</p>
-        </a>
-        <a class="atalho" href="{% url 'admin:index' %}">
-            <div class="atalho-icone">⚙️</div>
-            <h3>Administração</h3>
-            <p>Acesse o painel do Django Admin.</p>
-        </a>
+    <ul class="lista-atalhos">
+        <li>
+            <a href="{% url 'lista_alunos' %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.8 3.5 5.7"/></svg>
+                <span class="atalho-texto">
+                    <strong>Alunos</strong>
+                    <small>Ver, editar e desativar cadastros</small>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'cadastrar_aluno' %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span class="atalho-texto">
+                    <strong>Cadastrar aluno</strong>
+                    <small>Adicionar um novo aluno ao clube</small>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'admin:index' %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+                <span class="atalho-texto">
+                    <strong>Administração</strong>
+                    <small>Painel completo do Django</small>
+                </span>
+            </a>
+        </li>
+    </ul>
     </div>
 {% endblock %}
