@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Entrar · EVF{% endblock %}
+
+{% block conteudo %}
+    <div class="pagina-login">
+        <img class="login-escudo" src="{% static 'img/evf-logo.png' %}" alt="Escudo da EVF" width="96" height="96">
+        <h1 class="titulo-pagina">Entrar</h1>
+
+        <form method="post" class="formulario" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="aviso-erro" role="alert">
+                    {% for erro in form.non_field_errors %}<p>{{ erro }}</p>{% endfor %}
+                </div>
+            {% endif %}
+
+            {% for campo in form %}
+                <div class="campo{% if campo.errors %} campo-erro{% endif %}">
+                    <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                    {{ campo }}
+                    {{ campo.errors }}
+                </div>
+            {% endfor %}
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <div class="acoes-formulario">
+                <button type="submit" class="botao botao-principal">Entrar</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}
