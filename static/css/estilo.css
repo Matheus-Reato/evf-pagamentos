@@ -604,6 +604,83 @@ svg {
     width: 100%;
 }
 
+/* ---------- Sair (cabeçalho) ---------- */
+
+.topo-direita {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 8px;
+}
+
+.form-sair {
+    margin: 0;
+}
+
+.sair {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 10px;
+    margin-right: -10px;
+    border: none;
+    border-radius: var(--raio-pequeno);
+    background: none;
+    color: rgba(255, 255, 255, 0.75);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.sair:hover {
+    color: var(--branco);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sair svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ---------- Login ---------- */
+
+.pagina-login {
+    max-width: 400px;
+    margin: 4vh auto 0;
+}
+
+.login-escudo {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 20px;
+    border-radius: 20px;
+}
+
+.pagina-login .titulo-pagina {
+    text-align: center;
+}
+
+.aviso-erro {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: var(--raio-pequeno);
+    background: var(--vermelho-suave);
+    color: var(--vermelho);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.aviso-erro p {
+    margin: 0;
+}
+
+.pagina-login .acoes-formulario .botao {
+    width: 100%;
+}
+
 /* =========================================================
    Computador (a partir de 768px)
    ========================================================= */
