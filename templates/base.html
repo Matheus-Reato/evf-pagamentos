@@ -13,27 +13,48 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
     <script src="{% static 'js/mascaras.js' %}" defer></script>
+    <script src="{% static 'js/copiar.js' %}" defer></script>
 </head>
 <body>
     {% with pagina=request.resolver_match.url_name %}
     <header class="topo">
         <div class="topo-conteudo">
-            <a class="marca" href="{% url 'inicio' %}" aria-label="EVF, página inicial">
+            <a class="marca" href="{% if user.is_authenticated %}{% url 'inicio' %}{% else %}{% url 'login' %}{% endif %}" aria-label="EVF, página inicial">
                 <img src="{% static 'img/evf-logo.png' %}" alt="" width="36" height="36">
                 <span>EVF</span>
             </a>
-            <nav class="menu" aria-label="Principal">
-                <a href="{% url 'inicio' %}" {% if pagina == 'inicio' %}aria-current="page"{% endif %}>Início</a>
-                <a href="{% url 'lista_alunos' %}" {% if pagina == 'lista_alunos' or pagina == 'cadastrar_aluno' or pagina == 'editar_aluno' %}aria-current="page"{% endif %}>Alunos</a>
-                <a href="{% url 'admin:index' %}">Admin</a>
-            </nav>
+            {% if user.is_authenticated %}
+            <div class="topo-direita">
+                <nav class="menu" aria-label="Principal">
+                    <a href="{% url 'inicio' %}" {% if pagina == 'inicio' %}aria-current="page"{% endif %}>Início</a>
+                    <a href="{% url 'lista_alunos' %}" {% if pagina == 'lista_alunos' or pagina == 'cadastrar_aluno' or pagina == 'editar_aluno' %}aria-current="page"{% endif %}>Alunos</a>
+                    <a href="{% url 'admin:index' %}">Admin</a>
+                </nav>
+                <form method="post" action="{% url 'logout' %}" class="form-sair">
+                    {% csrf_token %}
+                    <button type="submit" class="sair">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg>
+                        <span>Sair</span>
+                    </button>
+                </form>
+            </div>
+            {% endif %}
         </div>
     </header>
 
     <main class="conteudo">
+        {% if messages %}
+        <div class="mensagens">
+            {% for mensagem in messages %}
+            <div class="mensagem mensagem-{{ mensagem.tags }}" role="status">{{ mensagem }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
         {% block conteudo %}{% endblock %}
     </main>
 
+    {% if user.is_authenticated %}
     <nav class="abas" aria-label="Principal">
         <a href="{% url 'inicio' %}" {% if pagina == 'inicio' %}aria-current="page"{% endif %}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
@@ -48,6 +69,7 @@
             <span>Admin</span>
         </a>
     </nav>
+    {% endif %}
     {% endwith %}
 </body>
 </html>

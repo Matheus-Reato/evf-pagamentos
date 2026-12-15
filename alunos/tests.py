@@ -3,8 +3,9 @@ from django.urls import reverse
 
 from .forms import AlunoForm
 from .models import Aluno
+from django.contrib.auth.models import User
 
-class AlunoModelTerst(TestCase):
+class AlunoModelTest(TestCase):
     def test_str_retorna_nome_completo(self):
         aluno = Aluno.objects.create(nome_completo="Maria Silva")
         self.assertEqual(str(aluno), "Maria Silva")
@@ -49,7 +50,14 @@ class AlunoFormTest(TestCase):
 
 class AlunoViewsTest(TestCase):
     def setUp(self):
-        self.aluno = Aluno.objects.create(nome_completo="Maria Silva")
+            self.usuario = User.objects.create_user("teste", password="senha-teste")
+            self.client.force_login(self.usuario)
+            self.aluno = Aluno.objects.create(nome_completo="Maria Silva")
+    
+    def test_lista_exige_login(self):
+        self.client.logout()
+        resposta = self.client.get(reverse("lista_alunos"))
+        self.assertRedirects(resposta, f"{reverse('login')}?next={reverse('lista_alunos')}")
 
     def test_lista_mostra_alunos(self):
         resposta = self.client.get(reverse("lista_alunos"))
