@@ -52,6 +52,10 @@
                             <button type="submit" class="acao">Reativar</button>
                         {% endif %}
                     </form>
+                    <form method="post" action="{% url 'criar_acesso' aluno.pk %}">
+                        {% csrf_token %}
+                        <button type="submit">{% if aluno.usuario %}Nova senha{% else %}Criar acesso{% endif %}</button>
+                    </form>
                 </td>
             </tr>
             {% endfor %}

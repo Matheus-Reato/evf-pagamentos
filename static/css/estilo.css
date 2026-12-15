@@ -681,6 +681,126 @@ svg {
     width: 100%;
 }
 
+
+/* ---------- Mensagens (django.contrib.messages) ---------- */
+
+.mensagens {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.mensagem {
+    padding: 12px 14px;
+    border-radius: var(--raio-pequeno);
+    background: var(--roxo-suave);
+    color: var(--roxo-noite);
+    font-size: 0.95rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.mensagem-success {
+    background: #e5f4eb;
+    color: #0f5c34;
+}
+
+.mensagem-error {
+    background: var(--vermelho-suave);
+    color: var(--vermelho);
+}
+
+/* ---------- Acesso criado ---------- */
+
+.credenciais {
+    margin-top: 20px;
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    overflow: hidden;
+}
+
+.credencial {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "rotulo botao"
+        "valor  botao";
+    align-items: center;
+    column-gap: 12px;
+    padding: 14px 16px;
+}
+
+.credencial + .credencial {
+    border-top: 1px solid var(--linha);
+}
+
+.credencial-rotulo {
+    grid-area: rotulo;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+.credencial-valor {
+    grid-area: valor;
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--roxo-noite);
+    -webkit-user-select: all;
+    user-select: all;
+    overflow-wrap: anywhere;
+}
+
+.credencial-senha {
+    font-stretch: 112%;
+    letter-spacing: 0.08em;
+}
+
+.botao-copiar {
+    grid-area: botao;
+    min-height: 44px;
+    min-width: 88px;
+    padding: 0 14px;
+    border: 1.5px solid var(--linha);
+    border-radius: var(--raio-pequeno);
+    background: var(--branco);
+    color: var(--roxo);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.botao-copiar:hover {
+    border-color: var(--roxo);
+}
+
+.botao-copiar.copiado,
+.botao.copiado {
+    color: var(--verde);
+    border-color: var(--verde);
+}
+
+.aviso-unico {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: var(--raio-pequeno);
+    background: #fff6d6;
+    color: #6b4e00;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.status-email {
+    margin: 16px 0 0;
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+    text-align: center;
+}
+
 /* =========================================================
    Computador (a partir de 768px)
    ========================================================= */
